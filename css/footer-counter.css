@@ -1,0 +1,11 @@
+/* Footer counter: standalone styles loaded after shared responsive rules. */
+#landingPage .site-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 24px}
+#landingPage .site-footer>img{width:150px;flex-shrink:0}
+#landingPage .site-footer>p{flex:1 1 190px;max-width:260px}
+#landingPage .site-footer>nav{display:flex;flex-wrap:wrap;gap:14px}
+#landingPage .site-footer>small{font-size:12px;line-height:1.6}
+#landingPage .site-footer .visitor-counter{display:inline-flex!important;align-items:center!important;justify-content:flex-end;gap:8px;flex:0 0 auto;min-width:0;width:auto;max-width:none;margin:0!important;padding:0!important;border:0!important;background:transparent!important;position:relative}
+#landingPage .site-footer .visitor-counter h2{font-size:12px!important;font-weight:500;line-height:26px!important;margin:0!important;color:#c5d6ec;white-space:nowrap}
+#landingPage .site-footer .visitor-simple-count{display:inline-flex!important;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;box-sizing:border-box;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;line-height:24px!important;border:1px solid #587594!important;border-radius:5px;background:#173250!important;color:#f2f7ff!important}
+.visitor-counter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){#landingPage .site-footer{flex-direction:column;align-items:flex-start;gap:16px}#landingPage .site-footer>p{flex:0 1 auto}#landingPage .site-footer .visitor-counter{align-self:flex-start}}
