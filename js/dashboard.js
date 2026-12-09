@@ -1127,10 +1127,10 @@ const renderOrderDetail = () => {
         <table class="dash-table order-product-table"><thead><tr><th>Produk & Spesifikasi</th><th>Harga Satuan</th><th>Jumlah</th><th>Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
         <dl class="order-total-list"><dt>Total Pesanan</dt><dd>${money(order.total)}</dd><dt>Diskon</dt><dd>- ${money(discount)}</dd><dt>Total Setelah Diskon</dt><dd>${money(afterDiscount)}</dd><dt>Tagihan DP 50%</dt><dd>${money(dp)}</dd><dt>Pembayaran Terverifikasi</dt><dd>${money(paid)}</dd><dt>Sisa Pembayaran</dt><dd>${money(remaining)}</dd></dl>
         ${paymentHint}
+        <div class="order-evidence-action"><button type="button" class="btn btn-ghost" data-action="payment-evidence-dialog" data-order="${escapeHtml(order.id)}">Bukti Pembayaran</button></div>
         ${actionButtons}
       </div>
     </section>
-    <div class="order-evidence-action"><button type="button" class="btn btn-ghost" data-action="payment-evidence-dialog" data-order="${escapeHtml(order.id)}">Bukti Pembayaran</button></div>
 
   `;
 };
