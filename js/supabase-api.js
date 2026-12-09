@@ -220,6 +220,7 @@ export function createSupabaseApi({ fetchImpl = fetch, storage = localStorage,
       storage.removeItem(SESSION_KEY);
       return { ok: true, requiresLogin: true };
     }
+    if (path === '/api/customer/payment-evidence' && method === 'POST') return rpc('solo_customer_payment_evidence', {p_order_code:body.orderId});
     if (path === '/api/admin/payment-evidence' && method === 'POST') return rpc('solo_admin_payment_evidence', { p_order_code: body.orderId });
     if (['/api/admin/store-orders','/api/admin/store-orders/update'].includes(path) && method === 'POST') {
       try {

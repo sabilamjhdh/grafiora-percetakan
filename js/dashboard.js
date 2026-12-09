@@ -1130,6 +1130,8 @@ const renderOrderDetail = () => {
         ${actionButtons}
       </div>
     </section>
+    <section class="order-detail-grid" data-customer-payment-evidence="${escapeHtml(order.id)}"><div class="checkout-card"><h2>Bukti Pembayaran DP</h2><p>Memuat bukti pembayaran...</p></div><div class="checkout-card"><h2>Bukti Pelunasan</h2><p>Memuat bukti pembayaran...</p></div></section>
+
   `;
 };
 
@@ -1350,6 +1352,7 @@ const render = () => {
     photo.querySelector('.profile-edit-photo').textContent = 'Edit Foto';
     accountForm.querySelector('h2').after(photo);
   }
+  void loadCustomerPaymentEvidence();
   void hydrateReadyPreviews();
   void refreshProfilePhoto();
   const reviewForm = content.querySelector('form[data-form="testimonial"]');
@@ -2168,3 +2171,10 @@ async function syncPaymentGateways(){
 }
 window.addEventListener('focus',syncPaymentGateways);
 setInterval(syncPaymentGateways,8000);
+
+async function loadCustomerPaymentEvidence(){
+ const host=content.querySelector('[data-customer-payment-evidence]');if(!host)return;
+ try{const rows=await api('/api/customer/payment-evidence',{method:'POST',body:{orderId:host.dataset.customerPaymentEvidence}});if(!host.isConnected)return;
+ host.innerHTML=['dp','pelunasan'].map(kind=>`<div class="checkout-card"><h2>${kind==='dp'?'Bukti Pembayaran DP':'Bukti Pelunasan'}</h2>${rows.filter(row=>row.kind===kind).map(row=>`<p><strong>${money(row.amount)}</strong></p><p>${escapeHtml(row.method||'')} - ${escapeHtml(({berhasil:'Terverifikasi',ditolak:'Ditolak',menunggu_konfirmasi:'Menunggu verifikasi'})[row.status]||row.status)}</p>${row.uploadId?`<button type="button" class="btn btn-ghost" data-action="production-proof" data-file="${escapeHtml(row.uploadId)}">Buka Bukti Pembayaran</button>`:'<p>Tidak ada berkas bukti pembayaran.</p>'}`).join('')||'<p>Belum ada pembayaran pada tahap ini.</p>'}</div>`).join('');
+ }catch{if(host.isConnected)host.querySelectorAll('p').forEach(p=>p.textContent='Bukti belum dapat dimuat. Silakan coba lagi setelah pembaruan sistem.');}
+}
