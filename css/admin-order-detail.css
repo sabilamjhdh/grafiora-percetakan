@@ -1,0 +1,23 @@
+/* Order detail dialog: pair foreground/background for each nested panel. */
+.admin-dashboard #adminOrderModal .admin-order-modal{width:min(1100px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border-radius:14px;background:#f4f7fc;color:#18324f;padding:0;box-sizing:border-box}
+.admin-dashboard #adminOrderModal .admin-modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px;background:#fff;color:#17324f;border-bottom:1px solid #d9e4f0}
+.admin-dashboard #adminOrderModal .admin-modal-head span{font-size:11px;color:#58708c;letter-spacing:.08em}
+.admin-dashboard #adminOrderModal .admin-modal-head h2{font-size:23px;color:inherit;margin:6px 0 0;line-height:1.3}
+.admin-dashboard #adminOrderModal .payment-modal-close{background:#edf3fb;color:#173d70;border:1px solid #c6d6eb;min-height:42px;padding:9px 16px;border-radius:8px;flex-shrink:0}
+.admin-dashboard #adminOrderModal .admin-order-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:24px}
+.admin-dashboard #adminOrderModal .admin-order-detail-grid>section{min-width:0;border:1px solid #dce5f0;border-radius:11px;padding:20px;background:#fff;color:#18324f}
+.admin-dashboard #adminOrderModal h3{font-size:16px;line-height:1.5;margin:0 0 18px;color:inherit}
+.admin-dashboard #adminOrderModal .admin-info-list{display:grid;grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr);gap:14px 18px;line-height:1.7;font-size:13px}
+.admin-dashboard #adminOrderModal dt{font-weight:500;color:#526780}
+.admin-dashboard #adminOrderModal dd{margin:0;min-width:0;overflow-wrap:anywhere;color:#18324f;font-weight:500}
+.admin-dashboard #adminOrderModal dd small{display:block;margin-top:6px;font-weight:400}
+.admin-dashboard #adminOrderModal table{table-layout:fixed;width:100%;min-width:0}
+.admin-dashboard #adminOrderModal :is(td,th){font-size:13px;padding:12px;line-height:1.7;overflow-wrap:anywhere}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal .admin-order-modal{background:#122035!important;color:#edf4ff!important;border-color:#405773!important}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal .admin-modal-head{background:#192b42!important;color:#f1f6ff!important;border-color:#405773!important}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal .admin-modal-head span{color:#bdd2eb!important}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal .admin-order-detail-grid>section{background:#1c2e45!important;color:#edf4ff!important;border-color:#405773!important}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal :is(h2,h3,dd,strong){color:#edf4ff!important}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal :is(dt,p,small){color:#c1d1e6!important}
+html[data-customer-theme=dark] .admin-dashboard #adminOrderModal .payment-modal-close{background:#294260!important;color:#f1f6ff!important;border-color:#5a7698!important}
+@media(max-width:760px){.admin-dashboard #adminOrderModal .admin-order-modal{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);margin:10px!important;padding:0!important}.admin-dashboard #adminOrderModal .admin-modal-head{padding:16px}.admin-dashboard #adminOrderModal .admin-modal-head h2{font-size:20px}.admin-dashboard #adminOrderModal .admin-order-detail-grid{grid-template-columns:1fr;padding:14px;gap:14px}.admin-dashboard #adminOrderModal .admin-order-detail-grid>section{padding:16px}.admin-dashboard #adminOrderModal .admin-info-list{grid-template-columns:1fr;gap:5px}.admin-dashboard #adminOrderModal dd{margin-bottom:10px}}
