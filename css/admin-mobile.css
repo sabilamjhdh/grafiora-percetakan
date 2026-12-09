@@ -1,0 +1,36 @@
+/* Admin mobile layout, loaded last to override desktop flex dimensions. */
+@media(max-width:900px){
+body.admin-dashboard{min-width:0;width:100%;margin:0}
+.admin-dashboard .admin-shell{display:block!important;min-width:0;width:100%}
+.admin-dashboard .admin-workspace{width:100%;min-width:0;margin:0!important;padding:14px!important;box-sizing:border-box}
+.admin-dashboard .admin-topbar{display:grid!important;grid-template-columns:42px minmax(0,1fr);gap:12px!important;padding:12px!important;position:relative!important;top:auto!important;align-items:center!important;box-sizing:border-box;height:auto!important;min-height:0!important}
+.admin-dashboard .admin-topbar .admin-search{grid-column:1 / -1;grid-row:2;display:block!important;flex:none!important;flex-basis:auto!important;height:42px!important;min-height:0!important;width:100%;margin:0;padding:0}
+.admin-dashboard .admin-search>span{display:none}
+.admin-dashboard #adminSearch{height:42px!important;min-height:42px!important;max-height:42px!important;padding:10px 12px;font-size:16px;width:100%}
+.admin-dashboard .admin-topbar #adminMenuToggle{grid-column:1;grid-row:1;display:flex!important;width:42px;height:42px;margin:0}
+.admin-dashboard .admin-topmeta{grid-column:2;grid-row:1;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px!important;min-width:0}
+.admin-dashboard #adminToday{display:none!important}
+.admin-dashboard #adminName{font-size:11px!important;line-height:1.5;padding:4px 7px!important;max-width:100%;overflow-wrap:anywhere}
+.admin-dashboard .site-theme-control{gap:6px!important;padding:0!important}.admin-dashboard #customerThemeLabel{font-size:11px}
+.admin-dashboard .admin-language-picker summary{padding:4px!important;width:30px!important;min-height:30px!important;box-sizing:border-box}
+.admin-dashboard .admin-content{padding:22px 0 0!important;min-width:0}
+.admin-dashboard .admin-section-title{margin-bottom:18px!important}.admin-dashboard .admin-section-title h1{font-size:24px;line-height:1.3}
+.admin-dashboard .admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.admin-dashboard .admin-metric{min-height:130px!important;padding:16px!important;border-radius:12px}
+.admin-dashboard .admin-metric>strong{font-size:24px!important}.admin-dashboard .admin-metric>span{font-size:12px}.admin-dashboard .admin-metric>small{font-size:11px;line-height:1.5}
+.admin-dashboard .admin-metric-icon{width:26px!important;height:26px!important;right:10px!important;top:10px!important}
+.admin-dashboard :is(.admin-work-grid,.admin-products-layout,.admin-notification-layout,.admin-report-grid,.admin-settings-grid,.admin-settings-layout){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.admin-dashboard .admin-panel{padding:16px!important;min-width:0;box-sizing:border-box;margin-bottom:16px;border-radius:12px}
+.admin-dashboard .admin-panel h2{font-size:17px!important;line-height:1.5}.admin-dashboard .admin-panel-heading{flex-wrap:wrap;gap:10px}
+.admin-dashboard .admin-priority-list{grid-template-columns:1fr!important;gap:10px!important}.admin-dashboard .admin-priority-list button{min-width:0;padding:14px!important}
+.admin-dashboard :is(input,select,textarea){max-width:100%;box-sizing:border-box;font-size:16px!important}
+.admin-dashboard .admin-form{gap:16px!important}.admin-dashboard .admin-tabs{gap:8px!important}.admin-dashboard .admin-tabs button{font-size:12px;white-space:normal;min-height:40px}
+.admin-dashboard .admin-table-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.admin-dashboard .admin-table{min-width:680px!important}.admin-dashboard .admin-table td{font-size:13px;overflow-wrap:normal;word-break:normal}
+.admin-dashboard .admin-sidebar{box-sizing:border-box}.admin-dashboard .admin-nav{min-height:0;overflow-y:auto!important}
+.admin-dashboard .confirm-modal{width:calc(100% - 24px)!important;max-height:calc(100dvh - 24px);overflow:auto;padding:16px!important;box-sizing:border-box}
+.admin-dashboard .admin-order-detail-grid{grid-template-columns:1fr!important}
+.admin-dashboard .admin-report-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}.admin-dashboard .admin-report-summary article{padding:14px!important}
+.admin-dashboard .admin-report-toolbar{flex-wrap:wrap;gap:14px;padding:16px!important}
+}
+@media(max-width:380px){.admin-dashboard .admin-stat-grid,.admin-dashboard .admin-report-summary{grid-template-columns:1fr!important}.admin-dashboard .admin-topmeta #adminName{display:none}}
