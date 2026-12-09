@@ -1103,7 +1103,7 @@ const renderOrderDetail = () => {
     ? `<p class="order-payment-hint">${canRetryDP(order) ? "Ajukan bukti pembayaran DP untuk verifikasi admin." : isDelivery ? "Selesaikan pelunasan terlebih dahulu agar pesanan dapat dilanjutkan ke proses pengiriman." : "Tekan tombol pelunasan untuk memilih metode pembayaran atau melakukan pembayaran cash saat ambil di toko."}</p>`
     : "";
   const cancelNotice = !canCancelOrder(order) && !isFinished && !isCanceled
-    ? `<p class="order-notice">Pesanan sudah diproses, sehingga tidak dapat dibatalkan melalui dashboard.</p>`
+    ? `<p class="order-notice">Pesanan sudah diproses, sehingga tidak dapat dibatalkan.</p>`
     : "";
   const actionButtons = isFinished
     ? `<p class="order-notice success">Pesanan sudah selesai.</p>${renderTestimonialForm(order)}`
