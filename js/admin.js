@@ -822,6 +822,15 @@ const render = () => {
       row.querySelector('.admin-table-actions').append(button);
     });
   }
+  // Retain semantic tables on desktop; show labeled records on narrow screens.
+  adminContent.querySelectorAll('table.admin-table').forEach(table=>{
+    const headings=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    table.classList.add('admin-record-table');
+    table.querySelectorAll('tbody tr').forEach(row=>[...row.children].forEach((cell,index)=>{
+      if(cell.colSpan>1)return;
+      const caption=document.createElement('span');caption.className='mobile-cell-caption';caption.textContent=headings[index]||'';caption.setAttribute('aria-hidden','true');cell.prepend(caption);
+    }));
+  });
   const chatHost = adminContent.querySelector('[data-admin-chat]');
   if (chatHost) void mountChat(chatHost, { api: runtime.api, user: runtime.user, admin: true, customers: getUsers() });
   document.querySelectorAll(".admin-nav [data-view]").forEach((button) => { button.hidden = !canView(button.dataset.view); });
