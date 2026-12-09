@@ -1130,7 +1130,7 @@ const renderOrderDetail = () => {
         ${actionButtons}
       </div>
     </section>
-    <section class="order-detail-grid" data-customer-payment-evidence="${escapeHtml(order.id)}"><div class="checkout-card"><h2>Bukti Pembayaran DP</h2><p>Memuat bukti pembayaran...</p></div><div class="checkout-card"><h2>Bukti Pelunasan</h2><p>Memuat bukti pembayaran...</p></div></section>
+    <div class="order-evidence-action"><button type="button" class="btn btn-ghost" data-action="payment-evidence-dialog" data-order="${escapeHtml(order.id)}">Bukti Pembayaran</button></div>
 
   `;
 };
@@ -1352,7 +1352,6 @@ const render = () => {
     photo.querySelector('.profile-edit-photo').textContent = 'Edit Foto';
     accountForm.querySelector('h2').after(photo);
   }
-  void loadCustomerPaymentEvidence();
   void hydrateReadyPreviews();
   void refreshProfilePhoto();
   const reviewForm = content.querySelector('form[data-form="testimonial"]');
@@ -1747,6 +1746,7 @@ content.addEventListener("click", (event) => {
   if (!target) return;
   const view = target.dataset.view;
   const action = target.dataset.action;
+  if(action==='payment-evidence-dialog'){void openCustomerPaymentEvidence(target.dataset.order);return;}
   if(action==='edit-checkout-orders'){openCheckoutEditor();return;}
   const productId = target.dataset.product;
   if (target.hasAttribute('data-remove-profile-photo')) {
@@ -2172,9 +2172,15 @@ async function syncPaymentGateways(){
 window.addEventListener('focus',syncPaymentGateways);
 setInterval(syncPaymentGateways,8000);
 
-async function loadCustomerPaymentEvidence(){
- const host=content.querySelector('[data-customer-payment-evidence]');if(!host)return;
- try{const rows=await api('/api/customer/payment-evidence',{method:'POST',body:{orderId:host.dataset.customerPaymentEvidence}});if(!host.isConnected)return;
- host.innerHTML=['dp','pelunasan'].map(kind=>`<div class="checkout-card"><h2>${kind==='dp'?'Bukti Pembayaran DP':'Bukti Pelunasan'}</h2>${rows.filter(row=>row.kind===kind).map(row=>`<p><strong>${money(row.amount)}</strong></p><p>${escapeHtml(row.method||'')} - ${escapeHtml(({berhasil:'Terverifikasi',ditolak:'Ditolak',menunggu_konfirmasi:'Menunggu verifikasi'})[row.status]||row.status)}</p>${row.uploadId?`<button type="button" class="btn btn-ghost" data-action="production-proof" data-file="${escapeHtml(row.uploadId)}">Buka Bukti Pembayaran</button>`:'<p>Tidak ada berkas bukti pembayaran.</p>'}`).join('')||'<p>Belum ada pembayaran pada tahap ini.</p>'}</div>`).join('');
- }catch{if(host.isConnected)host.querySelectorAll('p').forEach(p=>p.textContent='Bukti belum dapat dimuat. Silakan coba lagi setelah pembaruan sistem.');}
+async function openCustomerPaymentEvidence(orderId){
+ document.querySelector('#customerEvidenceDialog')?.close();
+ const trigger=document.activeElement;
+ const dialog=document.createElement('dialog');dialog.id='customerEvidenceDialog';dialog.className='customer-evidence-dialog';dialog.setAttribute('aria-labelledby','customerEvidenceTitle');
+ dialog.innerHTML=`<header><div><h2 id="customerEvidenceTitle">Bukti Pembayaran</h2><small>${escapeHtml(orderId)}</small></div><button type="button" class="btn btn-ghost" data-close>Tutup</button></header><div class="customer-evidence-body" aria-live="polite"><p>Memuat bukti pembayaran...</p></div>`;
+ document.body.append(dialog);dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.onclose=()=>{dialog.remove();if(trigger?.isConnected)trigger.focus();};dialog.showModal();
+ const host=dialog.querySelector('.customer-evidence-body');
+ dialog.addEventListener('click',async event=>{const button=event.target.closest('[data-evidence-file]');if(!button)return;button.disabled=true;try{const file=await api(`/api/uploads/${encodeURIComponent(button.dataset.evidenceFile)}`);const link=document.createElement('a');link.href=file.url;link.target='_blank';link.rel='noopener noreferrer';link.click();}catch(error){const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=error.message;button.after(message);}finally{button.disabled=false;}});
+ try{const rows=await api('/api/customer/payment-evidence',{method:'POST',body:{orderId}});if(!host.isConnected)return;
+ host.innerHTML=['dp','pelunasan'].map(kind=>`<section class="customer-evidence-card"><h3>${kind==='dp'?'Bukti Pembayaran DP':'Bukti Pelunasan'}</h3>${rows.filter(row=>row.kind===kind).map(row=>`<article><strong class="evidence-amount">${money(row.amount)}</strong><dl><dt>Metode</dt><dd>${escapeHtml(row.method||'-')}</dd><dt>Status</dt><dd>${escapeHtml(({berhasil:'Terverifikasi',ditolak:'Ditolak',menunggu_konfirmasi:'Menunggu verifikasi'})[row.status]||row.status)}</dd></dl>${row.uploadId?`<button type="button" class="btn btn-ghost" data-evidence-file="${escapeHtml(row.uploadId)}">Buka Bukti Pembayaran</button>`:`<p>${/cash|tunai/i.test(row.method||'')?'Pembayaran tunai di toko tidak memerlukan unggahan bukti.':'Berkas bukti belum tersedia.'}</p>`}</article>`).join('')||'<p>Belum ada pembayaran pada tahap ini.</p>'}</section>`).join('');
+ }catch{if(host.isConnected)host.innerHTML='<p role="alert">Bukti pembayaran belum dapat dimuat.</p><button type="button" class="btn btn-ghost" data-retry>Coba Lagi</button>';host.querySelector('[data-retry]')?.addEventListener('click',()=>{dialog.close();openCustomerPaymentEvidence(orderId);});}
 }
